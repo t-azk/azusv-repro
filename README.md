@@ -9,6 +9,7 @@
 | ディレクトリ | 記事 | 中身 |
 |---|---|---|
 | [php-attributes-as-ai-guardrails](php-attributes-as-ai-guardrails/) | [「宣言しない」を違反にする ― PHP Attribute で AI 生成コードにガードレールを引く](https://zenn.dev/t_azk/articles/php-attributes-as-ai-guardrails) | 属性 2 つ、AST で宣言と実装を照合する検査、違反 3 件のサンプルと直した版、出力を固定するテスト |
+| [ai-tests-passed-24-of-24](ai-tests-passed-24-of-24/) | [「テストが通る」と「守られている」は別 ― AI が書いたテストが、仕様を変えても 24/24 で通った](https://zenn.dev/t_azk/articles/ai-tests-passed-24-of-24) | 文字列一致の assert がコメントで通る再現と、Reflection で宣言を見る直し方。参考として正規表現の `/U` の最小再現 |
 
 ## 不具合の再現（記事の症状・原因・直し方・確かめ方を、そのまま流せる形にしたもの）
 
@@ -22,7 +23,7 @@
 
 ## 必要なもの
 
-- PHP の 1 本: Docker（`composer:2` と `php:8.3-cli`）。ローカルに PHP は要りません。依存は `composer.lock` で固定しています
+- PHP の 2 本: Docker（`composer:2` と `php:8.3-cli`）。ローカルに PHP は要りません。依存は `composer.lock` で固定しています
 - Vue の 2 本: Node 22。各ディレクトリで `npm ci` → `npm test`。依存は `package-lock.json` で固定しています
 - PostgreSQL の 3 本: Docker（`postgres:16` イメージ）。各ディレクトリの README にコマンドがあります
 
