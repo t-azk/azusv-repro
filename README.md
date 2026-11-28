@@ -1,8 +1,16 @@
 # azusv-repro
 
-技術記事（[Zenn](https://zenn.dev/t_azk) / [azusv.com](https://azusv.com)）の再現コードです。記事ごとにディレクトリを分け、ディレクトリ名は記事の slug と同じにしています。
+技術記事（[Zenn](https://zenn.dev/t_azk) / [azusv.com](https://azusv.com)）の再現コードと最小実装です。記事ごとにディレクトリを分け、ディレクトリ名は記事の slug と同じにしています。
 
-コードはすべて自宅で書き直した最小再現で、表名・列名・部品名・ロール名は架空です。業務のコードは含みません。
+コードはすべて自宅で書き直したもので、表名・列名・部品名・ロール名は架空です。業務のコードは含みません。
+
+## 仕組みの最小実装（記事が説明している仕組みを、動く最小の形にしたもの）
+
+| ディレクトリ | 記事 | 中身 |
+|---|---|---|
+| [php-attributes-as-ai-guardrails](php-attributes-as-ai-guardrails/) | [「宣言しない」を違反にする ― PHP Attribute で AI 生成コードにガードレールを引く](https://zenn.dev/t_azk/articles/php-attributes-as-ai-guardrails) | 属性 2 つ、AST で宣言と実装を照合する検査、違反 3 件のサンプルと直した版、出力を固定するテスト |
+
+## 不具合の再現（記事の症状・原因・直し方・確かめ方を、そのまま流せる形にしたもの）
 
 | ディレクトリ | 記事 | 再現しているもの |
 |---|---|---|
@@ -14,6 +22,7 @@
 
 ## 必要なもの
 
+- PHP の 1 本: Docker（`composer:2` と `php:8.3-cli`）。ローカルに PHP は要りません。依存は `composer.lock` で固定しています
 - Vue の 2 本: Node 22。各ディレクトリで `npm ci` → `npm test`。依存は `package-lock.json` で固定しています
 - PostgreSQL の 3 本: Docker（`postgres:16` イメージ）。各ディレクトリの README にコマンドがあります
 
