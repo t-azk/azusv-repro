@@ -1,0 +1,4 @@
+CREATE ROLE app_owner LOGIN;
+CREATE ROLE app_rw LOGIN;
+CREATE ROLE web_guest LOGIN;
+CREATE DATABASE demo OWNER app_owner;
