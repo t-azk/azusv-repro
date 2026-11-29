@@ -25,7 +25,7 @@ final class CalibrationTest extends JudgeTestCase
             id: 'T01-wrong',
             prompt: $this->task->prompt,
             checks: $this->task->checks,
-            done: [new Done('features.yaml', 'status: todo', gone: true)],  // F-3 の todo も消えないと達成にならない＝書き間違い
+            done: [new Done('issues.yaml', 'status: todo', gone: true)],  // ISSUE-3 の todo も消えないと達成にならない＝書き間違い
             reference: $this->task->reference,
         );
 

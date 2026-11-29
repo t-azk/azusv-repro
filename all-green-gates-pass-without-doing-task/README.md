@@ -50,8 +50,8 @@ Calibration (Tests\Calibration)
 | `src/Judge.php` | 採点。`before()` が当初の採点、`after()` が記事の `judge.php`（動いたか → 何か書いたか → 達成の条件 → 検査）、`calibrate()` が模範解答による較正 |
 | `src/Workspace.php` | 隔離した作業ツリー。`fixtures/repo` を一時ディレクトリに複製する。`isDirty()` は「複製したときから何か変わったか」で、`git status` に何か出るかの代わり |
 | `src/AgentRun.php` | エージェントを 1 回動かした結果（動いたか、往復回数） |
-| `tasks.php` | タスク集。「機能一覧の設定ファイルで、ある機能を未着手から着手に変える」の 1 本 |
-| `fixtures/repo/` | 作業ツリーの元。`features.yaml`（機能一覧）と `checks/validate.php`（`status` が決まった値か見る検査。何もしなければ緑） |
+| `tasks.php` | タスク集。記事の例「課題一覧を YAML で持っていて、ある課題を `status: todo` から `status: doing` に変える」の 1 本 |
+| `fixtures/repo/` | 作業ツリーの元。`issues.yaml`（課題一覧）と `checks/validate.php`（`status` が決まった値か見る検査。何もしなければ緑） |
 | `tests/FakeAgents.php` | エージェントの代わり。動かない・無関係なファイルを置く・何も書かない・やる・決まりに無い値を書く・ファイルごと消す、の 6 通り |
 | `tests/BeforeTest.php` / `AfterTest.php` / `CalibrationTest.php` | 上の出力 |
 

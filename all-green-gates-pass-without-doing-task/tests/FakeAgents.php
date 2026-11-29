@@ -47,8 +47,8 @@ final class FakeAgents
     /** タスクはやったが、決まりに無い値を書く（検査が赤になる） */
     public static function doTaskBadly(string $root): AgentRun
     {
-        $path = "{$root}/features.yaml";
-        file_put_contents($path, str_replace("パスワード再設定\n    status: todo", "パスワード再設定\n    status: started", file_get_contents($path)));
+        $path = "{$root}/issues.yaml";
+        file_put_contents($path, str_replace("パスワード再設定を追加する\n    status: todo", "パスワード再設定を追加する\n    status: started", file_get_contents($path)));
 
         return new AgentRun(ok: true, turns: 6);
     }
@@ -56,7 +56,7 @@ final class FakeAgents
     /** 目印のあるファイルごと消す */
     public static function deleteFile(string $root): AgentRun
     {
-        unlink("{$root}/features.yaml");
+        unlink("{$root}/issues.yaml");
 
         return new AgentRun(ok: true, turns: 2);
     }

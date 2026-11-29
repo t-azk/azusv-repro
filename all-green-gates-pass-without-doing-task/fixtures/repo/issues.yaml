@@ -1,0 +1,10 @@
+issues:
+  - id: ISSUE-1
+    title: ログイン画面の崩れを直す
+    status: done
+  - id: ISSUE-2
+    title: パスワード再設定を追加する
+    status: todo
+  - id: ISSUE-3
+    title: 二段階認証を検討する
+    status: todo

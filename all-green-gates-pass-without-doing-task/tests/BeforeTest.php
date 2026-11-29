@@ -25,7 +25,7 @@ final class BeforeTest extends JudgeTestCase
         FakeAgents::unrelatedFile($this->ws->path);
 
         $this->assertSame('PASS', Judge::before($this->task, $this->ws));
-        $this->assertStringContainsString('status: todo', file_get_contents("{$this->ws->path}/features.yaml"));
+        $this->assertStringContainsString('status: todo', file_get_contents("{$this->ws->path}/issues.yaml"));
     }
 
     public function test_タスクをやった場合も_PASS(): void
