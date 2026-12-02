@@ -1,0 +1,3 @@
+src/Guard.php|$count <= $this->maxFiles|$count < $this->maxFiles
+src/Guard.php|strtolower(pathinfo($name, PATHINFO_EXTENSION))|pathinfo($name, PATHINFO_EXTENSION)
+src/Guard.php|fn ($n) => ! $this->allowsName($n)|fn ($n) => $this->allowsName($n)
