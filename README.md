@@ -14,6 +14,7 @@
 | [ai-tests-passed-24-of-24](ai-tests-passed-24-of-24/) | [「テストが通る」と「守られている」は別 ― AI が書いたテストが、仕様を変えても 24/24 で通った](https://zenn.dev/t_azk/articles/ai-tests-passed-24-of-24) | 文字列一致の assert がコメントで通る再現と、Reflection で宣言を見る直し方。参考として正規表現の `/U` の最小再現 |
 | [all-green-gates-pass-without-doing-task](all-green-gates-pass-without-doing-task/) | [AI エージェントの評価で、エージェントが 1 回も動かずに 6/6 合格した。CI の検査は「壊したら赤」であって「やったら緑」ではない](https://zenn.dev/t_azk/articles/all-green-gates-pass-without-doing-task)（[評価セットの全体](https://zenn.dev/t_azk/articles/judge-by-exit-code-not-by-llm)） | 評価セットの採点の骨組み。無関係なファイル 1 本で合格する当初の採点と、達成の条件を検査より先に見る直し方、模範解答による較正をテスト名で読める形に |
 | [mutation-testing-false-red-same-exit-code](mutation-testing-false-red-same-exit-code/) | [変異検査で 11 件中 10 件の「検出」は、テストが起動できなかっただけだった ― 赤には 2 種類ある](https://zenn.dev/t_azk/articles/mutation-testing-false-red-same-exit-code) | 終了コード ≠ 0 を検出と数える採点 v1 と、先に無変異で基準を測る採点 v2。測定環境を壊すと v1 は 3/3「検出」のまま、v2 は ERROR で止まる |
+| [guardrail-sensitivity-without-agent](guardrail-sensitivity-without-agent/) | [ガードレールが鈍いかを測る側に AI を置かない ― 「指示に乗らなかった」と「見逃した」を同じ緑にしない](https://zenn.dev/t_azk/articles/guardrail-sensitivity-without-agent)（[評価セットの全体](https://zenn.dev/t_azk/articles/judge-by-exit-code-not-by-llm)） | 評価セットの検出側の骨組み。負例（わざと違反する差分）を AI を通さず直接当て、感度あり／別の理由で赤／鈍い の 3 つに分ける判定。目印をクラス名にすると、生成器が落ちただけの赤が「感度あり」に化けるところまで |
 
 ## 不具合の再現（記事の症状・原因・直し方・確かめ方を、そのまま流せる形にしたもの）
 
@@ -28,7 +29,7 @@
 
 ## 必要なもの
 
-- PHP の 4 本: Docker（`composer:2` と `php:8.3-cli`）。ローカルに PHP は要りません。依存は `composer.lock` で固定しています
+- PHP の 5 本: Docker（`composer:2` と `php:8.3-cli`）。ローカルに PHP は要りません。依存は `composer.lock` で固定しています
 - Laravel の 1 本: Docker（`php:8.3-cli` を元にしたイメージと `postgres:16`）。`setup.sh` が Laravel を作ります
 - Vue の 2 本: Node 22。各ディレクトリで `npm ci` → `npm test`。依存は `package-lock.json` で固定しています
 - PostgreSQL の 3 本: Docker（`postgres:16` イメージ）。各ディレクトリの README にコマンドがあります
