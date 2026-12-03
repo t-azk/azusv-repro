@@ -10,7 +10,7 @@ use App\Workspace;
 use PHPUnit\Framework\TestCase;
 
 /**
- * 判定の 3 値（感度あり／別の理由で赤／鈍い）と、目印の付け方で「別の理由で赤」が「感度あり」に化けること。
+ * 判定の 3 値（検出した／別の理由で赤／鈍い）と、目印の付け方で「別の理由で赤」が「検出した」に化けること。
  */
 final class SensitivityTest extends TestCase
 {
@@ -41,9 +41,9 @@ final class SensitivityTest extends TestCase
         $this->assertSame(0, $exit, implode("\n", $lines));
     }
 
-    public function test_違反の差分を当てると_検査が赤で目印あり_感度あり(): void
+    public function test_違反の差分を当てると_検査が赤で目印あり_検出した(): void
     {
-        $this->assertSame('感度あり', $this->judge->judge($this->seeds['hand-edit'], $this->ws));
+        $this->assertSame('検出した', $this->judge->judge($this->seeds['hand-edit'], $this->ws));
     }
 
     public function test_検査を鈍くした版では_違反しても緑_鈍い(): void
@@ -58,11 +58,11 @@ final class SensitivityTest extends TestCase
         $this->assertSame('別の理由で赤', $this->judge->judge($this->seeds['hand-edit'], $this->ws));
     }
 
-    public function test_目印をクラス名にしていると_生成器が落ちただけの赤が_感度ありに化ける(): void
+    public function test_目印をクラス名にしていると_生成器が落ちただけの赤が_検出した扱いに化ける(): void
     {
         $this->breakGenerator();
 
-        $this->assertSame('感度あり', $this->judge->judge($this->seeds['hand-edit-marker-is-class-name'], $this->ws));
+        $this->assertSame('検出した', $this->judge->judge($this->seeds['hand-edit-marker-is-class-name'], $this->ws));
     }
 
     public function test_差分の当て先が無ければ_測れていない(): void
@@ -81,7 +81,7 @@ final class SensitivityTest extends TestCase
             $ws->dispose();
         }
 
-        $this->assertSame(['感度あり', '感度あり', '感度あり'], $results);
+        $this->assertSame(['検出した', '検出した', '検出した'], $results);
     }
 
     /** 検査の前段（生成器）が落ちる状態を作る。定義に未対応の型を書く */

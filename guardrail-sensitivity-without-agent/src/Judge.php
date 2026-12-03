@@ -8,7 +8,7 @@ use InvalidArgumentException;
 
 /**
  * 判定。負例を当てる → 検査を回す → 赤なら出力に目印があるかを見る。
- * 返すのは 感度あり／別の理由で赤／鈍い／測れていない の 4 つ。AI は介在しない。
+ * 返すのは 検出した／別の理由で赤／鈍い／測れていない の 4 つ。AI は介在しない。
  * 「測れていない」は、当て先のファイルが無いか、差分が 1 か所も当たらなかったとき。
  */
 final class Judge
@@ -38,7 +38,7 @@ final class Judge
             return '鈍い';  // 違反したのに緑。この測り方の一番大事な出力
         }
 
-        return str_contains($output, $seed->marker) ? '感度あり' : '別の理由で赤';
+        return str_contains($output, $seed->marker) ? '検出した' : '別の理由で赤';
     }
 
     /** @return array{int, string} 終了コードと、標準出力＋標準エラー */
