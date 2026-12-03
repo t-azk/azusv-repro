@@ -7,18 +7,11 @@ namespace App;
 use RuntimeException;
 
 /**
- * 隔離した作業ツリー。fixtures/repo を一時ディレクトリに複製し、複製時の指紋を覚えておく。
- * isDirty() は「複製したときから何か変わったか」＝ git status に何か出るか、の代わり。
+ * 隔離した作業ツリー。fixtures/repo を一時ディレクトリに複製し、終わったら消す。
  */
 final class Workspace
 {
-    /** @var array<string, string> */
-    private array $snapshot;
-
-    private function __construct(public readonly string $path)
-    {
-        $this->snapshot = $this->fingerprint();
-    }
+    private function __construct(public readonly string $path) {}
 
     public static function fromFixture(string $fixture): self
     {
@@ -28,28 +21,9 @@ final class Workspace
         return new self($path);
     }
 
-    public function isDirty(): bool
-    {
-        return $this->fingerprint() !== $this->snapshot;
-    }
-
     public function dispose(): void
     {
         self::removeTree($this->path);
-    }
-
-    /** @return array<string, string> 相対パス => 内容のハッシュ */
-    private function fingerprint(): array
-    {
-        $files = [];
-        $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->path, \FilesystemIterator::SKIP_DOTS));
-        foreach ($it as $file) {
-            $rel = substr($file->getPathname(), strlen($this->path) + 1);
-            $files[$rel] = hash_file('sha256', $file->getPathname());
-        }
-        ksort($files);
-
-        return $files;
     }
 
     private static function copyTree(string $from, string $to): void

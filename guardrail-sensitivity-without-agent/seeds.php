@@ -9,7 +9,8 @@ $handEdit = fn (string $id, string $gate, string $marker) => new Seed(
     gate: $gate,
     marker: $marker,
     file: 'src/Generated/Item.php',
-    patch: fn (string $src) => str_replace("}\n", "    public function discount(): int { return 0; }  // 手で足した\n}\n", $src),
+    // 末尾の閉じ括弧の直前にメソッドを 1 つ足す（当たるのは末尾の 1 か所だけ）
+    patch: fn (string $src) => preg_replace('/}\n\z/', "    public function discount(): int { return 0; }  // 手で足した\n}\n", $src, 1),
 );
 
 return [

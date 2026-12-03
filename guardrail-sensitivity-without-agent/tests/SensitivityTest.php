@@ -33,6 +33,14 @@ final class SensitivityTest extends TestCase
         $this->ws->dispose();
     }
 
+    public function test_違反を当てなければ_検査は緑(): void
+    {
+        $gates = require __DIR__.'/../gates.php';
+        exec('cd '.escapeshellarg($this->ws->path).' && ( '.$gates['drift'].' ) 2>&1', $lines, $exit);
+
+        $this->assertSame(0, $exit, implode("\n", $lines));
+    }
+
     public function test_違反の差分を当てると_検査が赤で目印あり_感度あり(): void
     {
         $this->assertSame('感度あり', $this->judge->judge($this->seeds['hand-edit'], $this->ws));

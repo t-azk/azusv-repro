@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App;
 
+use InvalidArgumentException;
+
 /**
  * 判定。負例を当てる → 検査を回す → 赤なら出力に目印があるかを見る。
  * 返すのは 感度あり／別の理由で赤／鈍い／測れていない の 4 つ。AI は介在しない。
+ * 「測れていない」は、当て先のファイルが無いか、差分が 1 か所も当たらなかったとき。
  */
 final class Judge
 {
@@ -19,7 +22,16 @@ final class Judge
         if (! is_file($path)) {
             return '測れていない';  // 差分が当たらない。緑にも赤にもしない
         }
-        file_put_contents($path, ($seed->patch)(file_get_contents($path)));
+        if (! isset($this->gates[$seed->gate])) {
+            throw new InvalidArgumentException("{$seed->id}: 検査 '{$seed->gate}' は gates.php にありません");
+        }
+
+        $before = file_get_contents($path);
+        $after = ($seed->patch)($before);
+        if ($after === $before) {
+            return '測れていない';  // 差分が 1 か所も当たらなかった。緑のまま「鈍い」にしない
+        }
+        file_put_contents($path, $after);
 
         [$exit, $output] = self::run($this->gates[$seed->gate], $ws->path);
         if ($exit === 0) {
