@@ -29,6 +29,8 @@ PHP 8.3（Docker の `php:8.3-cli`）/ laravel/framework v13.45.0（`laravel/lar
 | `POST /items-attribute-only` `{"status":"active","tel":"090"}` | `#[FailOnUnknownFields]` だけ | 422 `The tel field is prohibited.` |
 | `GET /items-strict?status=active&tel=090` | 属性 + `after()` | 422 `The tel field is not a search condition.` |
 | `GET /items-strict?status=active&page=2` | 属性 + `after()` | 200（`page` は許可） |
+| `GET /items-strict?filter[status]=active` | 属性 + `after()` | 200（入れ子のルール `filter.status` に一致） |
+| `GET /items-strict?filter[tel]=090` | 属性 + `after()` | 422 `The filter.tel field is not a search condition.` |
 | `POST /items-strict` `{"status":"active","tel":"090"}` | 属性 + `after()` | 422 `The tel field is prohibited.` |
 
 2 つ目のテスト `test_unknown_search_key_is_rejected` が記事の「直ったことの確かめ方」です。`StrictSearchRequest` の `after()` を消すと GET の行で赤くなります。
@@ -48,5 +50,6 @@ PHP 8.3（Docker の `php:8.3-cli`）/ laravel/framework v13.45.0（`laravel/lar
 ## 記事との違い
 
 - ルートは検索せず `validated()` の中身を返すだけです。記事の環境では検索条件として使っていました
+- `after()` はクエリを `.` 区切りに平らにしてから（`Arr::dot`）、ルールのキーをパターンとして突き合わせます（`Str::is`）。当初の版はルールのキーをそのまま比べていて、`filter.status` のような入れ子のルールがあると正しい条件まで 422 にしていました（2026-12-06 修正）
 - `after()` の許可リストに `page` を入れています。ページ番号など条件以外のキーは、ルールに足すか許可リストに入れる必要があります
 - `AttributeOnlySearchRequest` は記事の注意書き（クエリ文字列は見ない）を確かめるためのもので、記事のコードにはありません
