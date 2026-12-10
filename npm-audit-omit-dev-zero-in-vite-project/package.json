@@ -1,0 +1,14 @@
+{
+  "name": "npm-audit-omit-dev-zero-in-vite-project",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build --sourcemap"
+  },
+  "devDependencies": {
+    "axios": "^0.21.1",
+    "vite": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}

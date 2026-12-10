@@ -26,6 +26,8 @@
 | [postgres-privileges-count-not-configure](postgres-privileges-count-not-configure/) | [PostgreSQL の権限は「設定した」ではなく「数えた」にする](https://zenn.dev/t_azk/articles/postgres-privileges-count-not-configure) | 誰も GRANT していない関数が実行できること、既定権限の見え方、カタログから権限を数える SQL |
 | [aclexplode-null-returns-no-rows](aclexplode-null-returns-no-rows/) | [aclexplode(NULL) は 0 行。PostgreSQL の権限一覧から、既定の PUBLIC EXECUTE が黙って消える](https://zenn.dev/t_azk/articles/aclexplode-null-returns-no-rows) | 症状・原因・直し方・確かめ方の SQL を 1 本にまとめたもの |
 | [postgres-exclude-overlap-logical-delete-null](postgres-exclude-overlap-logical-delete-null/) | [PostgreSQL の EXCLUDE 制約に deleted_at WITH = を足すと、生きている行どうしの期間の重複が通ってしまう](https://zenn.dev/t_azk/articles/postgres-exclude-overlap-logical-delete-null) | 重複が通ってしまう状態の再現と、部分制約で直したあとの確かめ方 |
+| [docker-build-no-cache-clears-cache-mounts](docker-build-no-cache-clears-cache-mounts/) | [docker build --no-cache はキャッシュマウントも捨てる。AI レビューの「消えない」を確かめずに手順に足していた](https://zenn.dev/t_azk/articles/docker-build-no-cache-clears-cache-mounts) | `--no-cache` 2 回で `RUN --mount=type=cache` が毎回空から始まること、通常ビルドでは残ること、BuildKit の古い版（docker-container ドライバ）での例外 |
+| [npm-audit-omit-dev-zero-in-vite-project](npm-audit-omit-dev-zero-in-vite-project/) | [npm audit --omit=dev が 0 件でも本番に届く。全部 devDependencies の Vite 構成で成果物を数えた](https://zenn.dev/t_azk/articles/npm-audit-omit-dev-zero-in-vite-project) | 依存が全部 devDependencies の Vite 構成で `npm audit --omit=dev` が 0 件になること、ソースマップからバンドルに入ったパッケージを数えて検出と突き合わせる |
 
 ## 必要なもの
 
@@ -33,6 +35,8 @@
 - Laravel の 1 本: Docker（`php:8.3-cli` を元にしたイメージと `postgres:16`）。`setup.sh` が Laravel を作ります
 - Vue の 2 本: Node 22。各ディレクトリで `npm ci` → `npm test`。依存は `package-lock.json` で固定しています
 - PostgreSQL の 3 本: Docker（`postgres:16` イメージ）。各ディレクトリの README にコマンドがあります
+- Docker の 1 本: Docker（BuildKit）。古い版の BuildKit は docker-container ドライバで立てます
+- npm の 1 本: Node 22。`npm ci --ignore-scripts` → `./run.sh`
 
 ## 方針
 
