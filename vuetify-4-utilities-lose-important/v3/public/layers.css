@@ -1,0 +1,2 @@
+/* レイヤーの順番。後ろに書いたレイヤーほど強い。自分の広い規則（my-app-base）をユーティリティより前に置く */
+@layer vuetify-core, vuetify-components, vuetify-overrides, my-app-base, vuetify-utilities, vuetify-final;
