@@ -28,7 +28,7 @@
 | [postgres-exclude-overlap-logical-delete-null](postgres-exclude-overlap-logical-delete-null/) | [PostgreSQL の EXCLUDE 制約に deleted_at WITH = を足すと、生きている行どうしの期間の重複が通ってしまう](https://zenn.dev/t_azk/articles/postgres-exclude-overlap-logical-delete-null) | 重複が通ってしまう状態の再現と、部分制約で直したあとの確かめ方 |
 | [docker-build-no-cache-clears-cache-mounts](docker-build-no-cache-clears-cache-mounts/) | [docker build --no-cache はキャッシュマウントも捨てる。AI レビューの「消えない」を確かめずに手順に足していた](https://zenn.dev/t_azk/articles/docker-build-no-cache-clears-cache-mounts) | `--no-cache` 2 回で `RUN --mount=type=cache` が毎回空から始まること、通常ビルドでは残ること、BuildKit の古い版（docker-container ドライバ）での例外 |
 | [npm-audit-omit-dev-zero-in-vite-project](npm-audit-omit-dev-zero-in-vite-project/) | [npm audit --omit=dev が 0 件でも本番に届く。全部 devDependencies の Vite 構成で成果物を数えた](https://zenn.dev/t_azk/articles/npm-audit-omit-dev-zero-in-vite-project) | 依存が全部 devDependencies の Vite 構成で `npm audit --omit=dev` が 0 件になること、ソースマップからバンドルに入ったパッケージを数えて検出と突き合わせる |
-| [vuetify-4-utilities-lose-important](vuetify-4-utilities-lose-important/) | Vuetify 4 で mb-4 が効かない箇所が出る。ユーティリティの !important が外れ、自分の CSS が勝つ（記事の公開後にリンクを入れます） | 同じ部品を Vuetify 3.13.8 と 4.4.0 で描き、`mb-4`・`pa-4`・`d-flex` の計算後の値が変わること、自分の規則をレイヤーに入れて直ることを、実際の Chromium のテストとビルドしたアプリで |
+| [vuetify-4-utilities-lose-important](vuetify-4-utilities-lose-important/) | [Vuetify 4 で mb-4 が効かない箇所が出る。ユーティリティの !important が外れ、自分の CSS が勝つ](https://zenn.dev/t_azk/articles/vuetify-4-utilities-lose-important) | 同じ部品を Vuetify 3.13.8 と 4.4.0 で描き、`mb-4`・`pa-4`・`d-flex` の計算後の値が変わること、自分の規則をレイヤーに入れて直ることを、実際の Chromium のテストとビルドしたアプリで |
 
 ## 必要なもの
 

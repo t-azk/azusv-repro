@@ -1,6 +1,6 @@
 # Vuetify 4 で、自分の CSS と重なるユーティリティ（mb-4・d-flex など）が効かなくなる
 
-記事: （公開後にリンクを入れる）
+記事: [Vuetify 4 で mb-4 が効かない箇所が出る。ユーティリティの !important が外れ、自分の CSS が勝つ](https://zenn.dev/t_azk/articles/vuetify-4-utilities-lose-important)
 
 Vuetify 3 のユーティリティは `!important` 付きでした。Vuetify 4 は `!important` を外してカスケードレイヤー（`@layer`）に入れたので、レイヤーに入っていない自分の CSS が勝つ側に変わります。同じ部品を 3 系と 4 系で描いて、計算後のスタイルを比べます。
 
